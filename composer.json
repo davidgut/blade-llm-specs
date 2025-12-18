@@ -1,0 +1,45 @@
+{
+    "name": "davidgut/blade-llm-specs",
+    "description": "Analyze Laravel Blade components to generate AI coding rules and specifications",
+    "type": "library",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "David Gut",
+            "email": "hi@davidgut.com"
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "DavidGut\\BladeLLMSpecs\\": "src/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "DavidGut\\BladeLLMSpecs\\BladeLLMSpecsServiceProvider"
+            ]
+        }
+    },
+    "require": {
+        "php": "^8.2",
+        "illuminate/support": "^10.0|^11.0|^12.0",
+        "illuminate/console": "^10.0|^11.0|^12.0",
+        "illuminate/filesystem": "^10.0|^11.0|^12.0"
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "tests/"
+        }
+    },
+    "require-dev": {
+        "pestphp/pest": "^4.2",
+        "pestphp/pest-plugin-laravel": "^4.0",
+        "orchestra/testbench": "^10.8"
+    },
+    "config": {
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    }
+}
