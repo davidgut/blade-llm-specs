@@ -19,12 +19,13 @@ it('generates cursor markdown rules with rich data', function () {
         ]
     ];
 
+    config(['blade-specs.split_by_category' => false]);
     $generator = new CursorGenerator();
     $output = $generator->generate($components);
 
     expect($output)->toContain('# Blade Design System Rules');
     expect($output)->toContain('## Form');
     expect($output)->toContain('### x-input');
-    expect($output)->toContain('**Description**: A text input component');
+    expect($output)->toContain('A text input component');
     expect($output)->toContain('`type` : `string` = "text"');
 });

@@ -4,5 +4,5 @@ namespace DavidGut\BladeLLMSpecs\Generators;
 
 interface RuleGeneratorInterface
 {
-    public function generate(array $components): string;
+    public function generate(array $components): string|array;
 }

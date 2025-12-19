@@ -18,6 +18,7 @@ it('generates antigravity rules with rich data', function () {
         ]
     ];
 
+    config(['blade-specs.split_by_category' => false]);
     $generator = new AntigravityGenerator();
     $output = $generator->generate($components);
 

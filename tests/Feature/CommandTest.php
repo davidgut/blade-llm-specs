@@ -9,8 +9,8 @@ it('generates rules for all generators', function () {
     if (!is_dir($tempDir))
         mkdir($tempDir);
 
-    $cursorPath = $tempDir . '/cursor.md';
-    $antigravityPath = $tempDir . '/antigravity.md';
+    $cursorPath = $tempDir . '/cursor.mdc';
+    $antigravityPath = $tempDir . '/antigravity.mdc';
 
     // Mock config
     Config::set('blade-specs.generators', [
@@ -27,6 +27,7 @@ it('generates rules for all generators', function () {
 
     // Ensure fixtures exist (borrowed from previous setup or just mock empty)
     // The command uses ComponentAnalyzer which scans paths. If empty, it returns empty array, but generators still run.
+    Config::set('blade-specs.split_by_category', false);
 
     $this->artisan('blade-specs:generate all')
         ->assertExitCode(0)
@@ -46,7 +47,7 @@ it('generates rules for specific generator', function () {
     if (!is_dir($tempDir))
         mkdir($tempDir);
 
-    $cursorPath = $tempDir . '/cursor.md';
+    $cursorPath = $tempDir . '/cursor.mdc';
 
     // Mock config: enable only cursor by default
     Config::set('blade-specs.enabled', ['cursor']);
@@ -57,6 +58,7 @@ it('generates rules for specific generator', function () {
         ],
     ]);
     Config::set('blade-specs.component_paths', []);
+    Config::set('blade-specs.split_by_category', false);
 
     // Run without argument should use enabled config (which is just cursor)
     $this->artisan('blade-specs:generate')

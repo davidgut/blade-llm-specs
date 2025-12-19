@@ -5,16 +5,23 @@ return [
         resource_path('views/components'),
     ],
 
-    'enabled' => ['cursor'],
+    // If true, generates multiple files in a directory (e.g. .cursor/rules/blade/forms.mdc)
+    // If false, generates a single file (e.g. .cursor/rules/blade.mdc)
+    'split_by_category' => true,
+
+    // If true, injects a verification rule into the output rules
+    'canary_test' => true,
+
+    'enabled' => ['antigravity'],
 
     'generators' => [
         'cursor' => [
             'driver' => \DavidGut\BladeLLMSpecs\Generators\CursorGenerator::class,
-            'output' => '.cursor/rules/blade.md',
+            'output' => '.cursor/rules/blade',
         ],
         'antigravity' => [
             'driver' => \DavidGut\BladeLLMSpecs\Generators\AntigravityGenerator::class,
-            'output' => '.agent/rules/blade.md',
+            'output' => '.agent/rules/blade',
         ],
     ],
 
@@ -48,8 +55,4 @@ return [
         'block',
         'inline-*',
     ],
-
-    // Categories are now determined by directory structure
-    // e.g. components/form/input.blade.php -> 'form' category
-    // components/button.blade.php -> 'general' category
 ];
